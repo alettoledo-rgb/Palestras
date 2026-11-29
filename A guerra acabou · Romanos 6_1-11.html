@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A guerra acabou · Romanos 6:1-11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: palestra de 20-25 min, forte e calorosa; cada slide uma revelação, com perguntas ao público.
+   IDEA: a selva onde um soldado lutou 29 anos numa guerra que já tinha acabado; a luz do sol rompendo a copa.
+   PICTURE: raios de sol pela mata, vaga-lumes, contadores de anos, árvores arrancadas abrindo clareiras, explosões de luz.
+   COLOUR and TYPE: mata #06170f fixa (palco), sol #ffd25e, folha #86e39a, brasa #ff7a4d, texto sempre branco; Archivo 900 + Manrope.
+   LAYOUT: slides empilhados com transição de luz; título grande à esquerda, figura animada ao lado; empilha no celular. */
+:root{color-scheme:dark;--bg:#06170f;--ink:#fff;--soft:#e6f2ec;--sun:#ffd25e;--leaf:#86e39a;--ember:#ff7a4d;--glass:rgba(255,255,255,.075);--edge:rgba(255,255,255,.2)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% -10%,#14402c 0%,#0a2418 45%,#06170f 100%);color:var(--ink);font:18px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+.rays{position:fixed;inset:-30% -10% auto;height:130%;z-index:0;pointer-events:none;background:repeating-conic-gradient(from 160deg at 50% 0%,rgba(255,210,94,.13) 0deg 4deg,transparent 4deg 13deg);mask-image:linear-gradient(#000,transparent 75%);-webkit-mask-image:linear-gradient(#000,transparent 75%);animation:sway 16s ease-in-out infinite alternate;filter:blur(2px)}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.canopy{position:fixed;left:0;right:0;top:0;height:120px;z-index:1;pointer-events:none;background:radial-gradient(60px 50px at 5% 0,#03100a 98%,transparent),radial-gradient(90px 70px at 18% 0,#03100a 98%,transparent),radial-gradient(70px 55px at 33% 0,#03100a 98%,transparent),radial-gradient(110px 70px at 52% 0,#03100a 98%,transparent),radial-gradient(70px 60px at 70% 0,#03100a 98%,transparent),radial-gradient(100px 75px at 86% 0,#03100a 98%,transparent),radial-gradient(60px 50px at 99% 0,#03100a 98%,transparent);opacity:.85}
+#fx{position:fixed;inset:0;z-index:2;pointer-events:none}
+.spot{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(255,210,94,.11),transparent 60%)}
+.deck{position:fixed;inset:0;z-index:3}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:clamp(40px,6vw,84px) max(6vw,20px) 104px;display:grid;align-content:center;gap:24px;opacity:0;visibility:hidden;transform:translateY(40px) scale(.97);filter:brightness(2.2) blur(8px);pointer-events:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease,visibility 0s .9s}
+.slide.act{opacity:1;visibility:visible;transform:none;filter:none;pointer-events:auto;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease,visibility 0s}
+.slide.past{transform:translateY(-40px) scale(.97)}
+.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px)}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.04;text-wrap:balance;margin:0 0 .35em;color:#fff}
+h1{font-size:clamp(44px,8vw,96px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.6vw,54px);font-weight:900}
+h3{font-size:clamp(19px,2vw,24px);font-weight:800}
+p{margin:0 0 .7em;max-width:64ch;color:var(--soft)}
+.big{font-size:clamp(20px,2.3vw,27px);color:#fff;font-weight:600}
+.ref{color:var(--sun);font-weight:800;font-size:16px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:10px;font:800 15px Manrope,system-ui,sans-serif;color:var(--sun);margin-bottom:12px}
+.tag::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.sun{color:var(--sun);text-shadow:0 0 22px rgba(255,210,94,.6),0 0 60px rgba(255,122,77,.35)}
+.leaf{color:var(--leaf);text-shadow:0 0 18px rgba(134,227,154,.5)}
+.hl{background:linear-gradient(transparent 58%,rgba(255,210,94,.45) 58%);padding:0 .1em}
+.act .rv{animation:up .85s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*.12s + .25s)}
+@keyframes up{from{opacity:0;transform:translateY(30px);filter:blur(6px)}}
+.card{position:relative;background:var(--glass);border:1px solid var(--edge);border-radius:20px;padding:20px 22px;overflow:hidden;backdrop-filter:blur(8px);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 30px rgba(255,210,94,.18)}
+.card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg)}
+.act .card::after{animation:sweep 1.3s ease calc(var(--i,0)*.12s + .7s)}
+@keyframes sweep{to{left:130%}}
+.card h3{margin-bottom:.3em}.card p{font-size:17px;margin:0 0 .35em;color:#f2f8f5}
+.card.gold{border-color:var(--sun);box-shadow:0 0 34px rgba(255,210,94,.28)}
+.card.gold h3{color:var(--sun)}
+.yl{position:relative}
+.yl::before{content:"Destaque do comentário";position:absolute;top:12px;right:14px;font:800 12px Manrope,system-ui,sans-serif;color:#1c1400;background:var(--sun);padding:3px 9px;border-radius:999px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pts li{background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:baseline;color:#fff;font-weight:600}
+.pts b{font:900 15px Archivo,system-ui,sans-serif;color:var(--sun);flex:none;width:3em}
+.fig{position:relative;min-height:320px;display:grid;place-items:center}
+.fig svg{width:100%;height:auto;max-height:60vh;display:block;overflow:visible}
+button{font:800 16px Manrope,system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.09);color:#fff;cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s}
+button:hover{background:rgba(255,210,94,.22);box-shadow:0 0 20px rgba(255,210,94,.4);transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* quiz */
+.opts{display:flex;flex-wrap:wrap;gap:12px}
+.opts button{font-size:22px;min-height:64px;padding:0 30px}
+.opts button.ok{background:var(--sun);color:#1c1400;box-shadow:0 0 40px var(--sun)}
+.opts button.no{opacity:.55}
+.reveal{display:none;align-items:baseline;gap:18px;flex-wrap:wrap}
+.reveal.show{display:flex;animation:up .7s backwards}
+.count{font:900 clamp(80px,14vw,170px)/.9 Archivo,system-ui,sans-serif;color:var(--sun);text-shadow:0 0 40px rgba(255,210,94,.7);font-variant-numeric:tabular-nums}
+/* anos */
+.years{display:flex;align-items:center;gap:clamp(10px,2vw,26px);flex-wrap:wrap}
+.yr{font:900 clamp(48px,8vw,96px)/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.yr.a{color:#fff}.yr.b{color:var(--ember);text-shadow:0 0 30px rgba(255,122,77,.6)}
+.arrow{flex:1 1 80px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--leaf),var(--sun),var(--ember));transform-origin:left;transform:scaleX(0)}
+.act .arrow{animation:grow 2.6s ease .6s forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+/* carimbo */
+.stamp{display:inline-block;font:900 clamp(32px,5.6vw,66px) Archivo,system-ui,sans-serif;color:var(--ember);border:6px solid currentColor;border-radius:14px;padding:4px 22px;opacity:0;text-shadow:0 0 22px rgba(255,122,77,.7);box-shadow:0 0 40px rgba(255,122,77,.45)}
+.act .stamp{animation:stamp .55s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d,1.2s)}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.6);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+.stamp.g{color:var(--leaf);text-shadow:0 0 22px rgba(134,227,154,.7);box-shadow:0 0 40px rgba(134,227,154,.4)}
+/* três respostas */
+.view{position:relative}
+.view .x{position:absolute;top:14px;right:16px;font:900 26px Archivo,system-ui,sans-serif;color:var(--ember);opacity:0}
+.act .view .x{animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:2.2s}
+.act .view.win{animation:win 1s ease 2.6s forwards}
+@keyframes win{to{border-color:var(--sun);box-shadow:0 0 50px rgba(255,210,94,.45);transform:scale(1.04)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+/* medidores */
+.meter{display:grid;gap:8px;margin-bottom:22px}
+.meter .lab{display:flex;justify-content:space-between;gap:12px;font-weight:800;color:#fff;flex-wrap:wrap}
+.track{height:30px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid var(--edge)}
+.fill{height:100%;border-radius:999px;width:100%}
+.f1{background:linear-gradient(90deg,#b2341a,var(--ember))}
+.act .f1{animation:crash 2.4s cubic-bezier(.7,0,.2,1) 1s forwards}
+@keyframes crash{0%{width:100%}55%{width:100%;filter:brightness(1.6)}60%{width:100%;filter:brightness(3)}100%{width:6%}}
+.f2{background:linear-gradient(90deg,#5d6b64,#a5b3ac);width:0}
+.act .f2{animation:fill2 1.6s ease 1s forwards}
+@keyframes fill2{to{width:45%}}
+.broke{opacity:0;font:900 16px Archivo,system-ui,sans-serif;color:var(--sun)}
+.act .broke{animation:pop .5s forwards 3.3s}
+/* batismo */
+.beam{stroke-dasharray:420;stroke-dashoffset:420}
+.act .beam{animation:dash 1.6s ease 1s forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.splash{opacity:0;transform-box:fill-box;transform-origin:center}
+.act .splash{animation:pop .6s 2.5s forwards}
+/* "com" */
+.orbit .ln{stroke-dasharray:300;stroke-dashoffset:300}
+.orbit .nd{opacity:0;transform-box:fill-box;transform-origin:center}
+.act .orbit .ln{animation:dash .7s ease forwards;animation-delay:calc(var(--k)*.6s + .8s)}
+.act .orbit .nd{animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--k)*.6s + 1s)}
+.core{transform-box:fill-box;transform-origin:center;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.07)}}
+/* cadeado */
+.shk{transform-box:fill-box;transform-origin:85% 100%}
+.act .shk{animation:unlock .9s cubic-bezier(.3,1.5,.5,1) 1.4s forwards}
+@keyframes unlock{to{transform:translateY(-34px) rotate(-28deg)}}
+.key{opacity:0}
+.act .key{animation:keyin 1s ease .3s forwards}
+@keyframes keyin{0%{opacity:0;transform:translateX(-80px)}70%{opacity:1;transform:none}85%{transform:rotate(-6deg)}100%{opacity:1;transform:none}}
+/* morph se → já que */
+.morph{font:900 clamp(30px,4.6vw,56px)/1.1 Archivo,system-ui,sans-serif;color:#fff}
+.morph .sw{display:inline-grid}
+.morph .sw>span{grid-area:1/1}
+.morph .o1{color:#fff}.morph .o2{color:var(--sun);opacity:0;text-shadow:0 0 24px rgba(255,210,94,.6)}
+.act .morph .o1{animation:out .5s ease 1.6s forwards}
+.act .morph .o2{animation:in .6s ease 2s forwards}
+@keyframes out{to{opacity:0;transform:translateY(-20px)}}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* três tempos */
+.time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.time .card{padding-top:58px}
+.time .num{position:absolute;top:14px;left:20px;font:900 30px Archivo,system-ui,sans-serif;color:var(--sun)}
+.time .card:nth-child(3){border-color:var(--sun);box-shadow:0 0 40px rgba(255,210,94,.3)}
+.kw{display:inline-block;font:800 14px Manrope,system-ui,sans-serif;color:#1c1400;background:var(--leaf);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+/* floresta */
+.forest .tr{transform-box:fill-box;transform-origin:50% 100%}
+.act .forest .tr.go{animation:uproot 1s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(var(--k)*.45s + 1.2s)}
+@keyframes uproot{30%{transform:translateY(6px) rotate(-6deg)}100%{transform:translateY(-140px) rotate(20deg) scale(.4);opacity:0}}
+.forest .gl{opacity:0}
+.act .forest .gl{animation:glowin 1.2s ease forwards;animation-delay:calc(var(--k)*.45s + 1.7s)}
+@keyframes glowin{to{opacity:1}}
+/* pulso */
+.ecg{stroke-dasharray:1200;stroke-dashoffset:1200}
+.act .ecg{animation:ecg 3s linear .5s infinite}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.heart{transform-box:fill-box;transform-origin:center;animation:beat 1s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+/* livro-razão */
+.ledger{background:#fbf6e8;color:#1b1a12;border-radius:18px;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 40px rgba(255,210,94,.25);display:grid;gap:14px;transform:rotate(-1.2deg)}
+.ledger .row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px dashed #cfc5ab;padding-bottom:12px;flex-wrap:wrap}
+.ledger .row:last-child{border:0;padding:0}
+.ledger b{font:900 20px Archivo,system-ui,sans-serif;color:#1b1a12}
+.ledger small{display:block;font:700 14px Manrope,system-ui,sans-serif;color:#5a5440}
+.ledger .stamp{font-size:clamp(20px,2.6vw,30px);border-width:4px;padding:2px 14px}
+.ledger .stamp.red{color:#c2381b;text-shadow:none;box-shadow:none}
+.ledger .stamp.grn{color:#137a3a;text-shadow:none;box-shadow:none}
+/* flip */
+.flip{perspective:1200px;cursor:pointer;min-height:240px}
+.flip .in{position:relative;height:100%;min-height:240px;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:linear-gradient(150deg,#2a332f,#141a17);border:1px solid var(--edge)}
+.flip .bk{background:linear-gradient(150deg,#ffcf55,#ff8a4d);transform:rotateY(180deg);box-shadow:0 0 44px rgba(255,210,94,.5)}
+.flip .bk h3,.flip .bk p{color:#1c1400}
+.flip h3{font-size:21px}.flip p{font-size:17px;margin:0;color:#fff}
+.hint{font-size:15px;color:var(--sun);font-weight:700}
+/* aplicação */
+.apply{display:grid;gap:18px}
+.apply .card{padding:24px 26px 24px 78px}
+.apply .card .n{position:absolute;left:22px;top:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#1c1400;font:900 20px Archivo,system-ui,sans-serif;box-shadow:0 0 22px var(--sun)}
+.apply h3{font-size:clamp(20px,2.3vw,27px);line-height:1.25}
+/* ordem final */
+.order{background:#f4ecd6;color:#1d1a10;border-radius:10px;padding:26px 28px;max-width:440px;padding-bottom:84px;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 50px rgba(255,210,94,.3);transform-origin:top;transform:rotateX(80deg);position:relative}
+.act .order{animation:unfold 1.2s cubic-bezier(.2,.8,.2,1) .4s forwards}
+@keyframes unfold{to{transform:none}}
+.order small{font:800 13px Manrope,system-ui,sans-serif;color:#6b6243}
+.order b{display:block;font:900 24px Archivo,system-ui,sans-serif;color:#1d1a10;margin:6px 0 10px}
+.order p{color:#2b2717;font-size:17px}
+.order .stamp{position:absolute;right:18px;bottom:16px;font-size:28px;border-width:4px;color:#137a3a;text-shadow:none;box-shadow:none;--d:1.8s}
+.truth{font:900 clamp(32px,5.2vw,64px)/1.1 Archivo,system-ui,sans-serif;max-width:20ch;color:#fff}
+.halo{position:absolute;left:50%;top:50%;width:90vmin;height:90vmin;margin:-45vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,210,94,.3),rgba(255,122,77,.12) 40%,transparent 70%);animation:breathe 4s ease-in-out infinite;pointer-events:none;z-index:-1}
+/* barra */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:rgba(4,14,9,.75);backdrop-filter:blur(10px);border-top:1px solid var(--edge)}
+.bar .n{font:800 15px Manrope,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.bar .sec{font:700 14px Manrope,system-ui,sans-serif;color:var(--sun);margin-right:auto}
+.bar .k{color:var(--soft);font-size:14px}
+.bar button{min-height:44px;padding:0 16px;font-size:15px}
+.prog{position:fixed;left:0;top:0;height:5px;z-index:7;width:0;background:linear-gradient(90deg,var(--leaf),var(--sun),var(--ember));box-shadow:0 0 16px var(--sun);transition:width .6s}
+.notes{position:fixed;right:max(3vw,12px);bottom:76px;z-index:8;width:min(470px,calc(100vw - 24px));max-height:48vh;overflow:auto;background:#07160ff7;color:#fff;border:1px solid var(--sun);border-radius:16px;padding:16px 18px;font-size:16px;box-shadow:0 0 40px rgba(255,210,94,.25);display:none}
+.notes.show{display:block}.notes h3{font-size:15px;color:var(--sun)}.notes p{color:#fff}
+@media(max-width:860px){.two,.grid3,.grid2,.time{grid-template-columns:minmax(0,1fr)}.fig{min-height:220px}.slide{align-content:start}}
+@media(max-width:600px){.bar .k,.bar .sec{display:none}.bar .n{margin-right:auto}.apply .card{padding-left:22px;padding-top:72px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.stamp,.view .x,.broke,.splash,.orbit .nd,.key,.morph .o2,.forest .gl,.order{opacity:1!important;transform:none!important}.morph .o1{opacity:0}.arrow{transform:none}.beam,.orbit .ln,.ecg{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="rays"></div>
+<div class="canopy"></div>
+<canvas id="fx"></canvas>
+<div class="spot" id="spot"></div>
+<div class="prog" id="prog"></div>
+<main class="deck" id="deck">
+
+<!-- ABERTURA -->
+<section class="slide" data-sec="Abertura" data-burst="1" data-notes="Entre em silêncio. Deixe os vaga-lumes e a luz rodarem 3 segundos. Diga apenas: 'Hoje eu quero contar a história de um homem que venceu… mas não sabia.' (~20 s)">
+  <span class="tag rv">Romanos 6:1-11 · Lição 10 · Doutrina: Salvação</span>
+  <h1 class="rv">A guerra <span class="sun">acabou.</span></h1>
+  <p class="big rv">Mas ninguém tinha avisado o soldado.</p>
+</section>
+
+<section class="slide" data-sec="Abertura" data-notes="Pergunta interativa. Peça para o público votar com as mãos antes de clicar: 1, 5 ou 29 anos? Clique na opção que a maioria escolheu e depois em 29, se for preciso. Deixe o número subir. (~1 min)">
+  <span class="tag rv">Pergunta para você</span>
+  <h2 class="rv">Em 1945, a Segunda Guerra Mundial terminou. Um tenente japonês continuou lutando na selva das Filipinas. <span class="sun">Por quanto tempo?</span></h2>
+  <div class="opts rv" id="quiz"><button type="button" data-v="1">1 ano</button><button type="button" data-v="5">5 anos</button><button type="button" data-v="29">29 anos</button></div>
+  <div class="reveal" id="rev"><span class="count" id="cnt">0</span><p class="big" style="margin:0">anos lutando numa guerra que já estava vencida.</p></div>
+</section>
+
+<section class="slide two" data-sec="Abertura" data-notes="Conte a história com calma. Hiroo Onoda, ilha de Lubang. Jogaram panfletos dizendo que a guerra tinha acabado; ele achou que era propaganda inimiga. Família, jornais, buscas: nada o convenceu. Em 1974, seu antigo comandante foi pessoalmente até a ilha e deu a ordem: 'Você está dispensado.' Só então ele baixou a arma. (~1,5 min)">
+  <div>
+    <span class="tag rv">Hiroo Onoda · Ilha de Lubang</span>
+    <h2 class="rv">Ele recebeu panfletos, cartas, jornais. <span class="sun">Achou que era propaganda.</span></h2>
+    <p class="big rv">Só baixou a arma quando o seu antigo comandante foi até a selva, pessoalmente, e disse: <strong class="sun">"Você está dispensado."</strong></p>
+  </div>
+  <div class="rv">
+    <div class="years"><span class="yr a" id="y1">1945</span><span class="arrow"></span><span class="yr b" id="y2">1945</span></div>
+    <p style="margin-top:14px">Livre por decreto. Preso por não acreditar.</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="Abertura" data-notes="A virada. Pergunte: 'Quantos cristãos vivem assim?' A guerra contra o pecado foi decidida na cruz, mas muitos continuam batendo continência ao velho comandante. F. F. Bruce: continuar no pecado é tão absurdo quanto um escravo libertado continuar servindo o antigo dono. Apresente as duas divisões. (~1 min)">
+  <span class="tag rv">A pergunta de hoje</span>
+  <h2 class="rv">Quantos cristãos vivem assim: <span class="hl">livres na cruz</span>, mas ainda batendo continência ao velho comandante?</h2>
+  <p class="big rv">Para F. F. Bruce, continuar no pecado seria tão absurdo quanto um escravo libertado continuar servindo o antigo dono.</p>
+  <div class="grid2">
+    <div class="card rv"><h3>1. Morremos com Cristo</h3><p>Romanos 6:1-7</p></div>
+    <div class="card gold rv"><h3>2. Vivemos com Cristo</h3><p>Romanos 6:8-11</p></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="Abertura" data-burst="2" data-notes="Ponte: Rm 5:20 disse que onde aumentou o pecado, transbordou a graça. A conclusão torta: então vamos pecar mais! Paulo pergunta para ensinar, não para brigar. Resposta: De maneira nenhuma! Nos capítulos 6 e 7, três imagens: batismo (lição 10), escravidão (lição 11), casamento (lição 12). (~1 min)">
+  <span class="tag rv">Romanos 5:20 → 6:1</span>
+  <h2 class="rv">"Onde aumentou o pecado, transbordou a graça." Então… <span class="sun">continuaremos pecando para que a graça aumente?</span></h2>
+  <div><span class="stamp">De maneira nenhuma!</span></div>
+  <div class="grid3">
+    <div class="card rv"><h3>Batismo</h3><p>Rm 6:1-14 · hoje</p></div>
+    <div class="card rv"><h3>Escravidão</h3><p>Rm 6:15-23</p></div>
+    <div class="card rv"><h3>Casamento</h3><p>Rm 7:1-6</p></div>
+  </div>
+  <p class="rv">Três imagens de Paulo para a mesma verdade: a graça não só perdoa o pecado, ela liberta do pecado.</p>
+</section>
+
+<!-- 1ª DIVISÃO -->
+<section class="slide" data-sec="1ª divisão · Rm 6:1-7" data-notes="Leia o texto (ou peça que alguém leia). Mostre os tópicos. Note a palavra que domina: morte, morrer, mortos (13 vezes em 11 versículos). (~1 min)">
+  <span class="tag rv">1ª divisão · Romanos 6:1-7</span>
+  <h2 class="rv">Morremos <span class="sun">com Cristo</span></h2>
+  <ul class="pts">
+    <li class="rv"><b>v. 1-2</b>Morremos para o pecado: como continuar vivendo nele?</li>
+    <li class="rv"><b>v. 3</b>Batizados em Cristo, fomos batizados em sua morte.</li>
+    <li class="rv"><b>v. 4</b>Sepultados com ele, para vivermos uma vida nova.</li>
+    <li class="rv"><b>v. 5</b>Unidos na morte, seremos unidos na ressurreição.</li>
+    <li class="rv"><b>v. 6</b>O velho homem foi crucificado: não somos mais escravos.</li>
+    <li class="rv"><b>v. 7</b>Quem morreu foi justificado do pecado.</li>
+  </ul>
+</section>
+
+<section class="slide" data-sec="1ª divisão · Rm 6:1-7" data-notes="Destaque do comentário (amarelo). Três respostas que circularam na história para a relação do crente com o pecado e a lei. Deixe os X caírem nas duas primeiras e a terceira acender. Pergunte: 'Com qual dessas você tem vivido, sem perceber?' (~1,5 min)">
+  <span class="tag rv">Destaque do comentário · Três respostas na história</span>
+  <h2 class="rv">Afinal, qual é a relação do crente com o pecado?</h2>
+  <div class="grid3">
+    <div class="card view rv"><span class="x">✕</span><h3>Antinomianos</h3><p>"A lei não é para o cristão." Livres da lei, como se tudo estivesse liberado.</p></div>
+    <div class="card view rv"><span class="x">✕</span><h3>Perfeccionistas</h3><p>O cristão pode chegar a um estado em que não peca mais nesta vida.</p></div>
+    <div class="card view win rv"><h3 class="sun">Gradualistas</h3><p>O pecado continua no crente, mas ele não é mais escravo dele. <strong>O domínio do pecado foi quebrado.</strong></p></div>
+  </div>
+</section>
+
+<section class="slide two" data-sec="1ª divisão · Rm 6:1-7" data-notes="v. 2: 'morremos' é um ato definido no passado: um evento, não um estado. Morremos para o PODER do pecado, não para a PRESENÇA dele. Por isso ainda lutamos (1Jo 1:8). Liberdade do pecado não é liberdade para pecar. 'Viver nele' = pecado como estilo de vida, até com orgulho. Isso não combina com quem nasceu de novo. (~1,5 min)">
+  <div>
+    <span class="tag rv">v. 2 · O que morreu?</span>
+    <h2 class="rv">Morrer para o pecado é um <span class="sun">evento</span>, não um estado.</h2>
+    <p class="big rv">Morremos para o poder do pecado, não para a presença dele.</p>
+    <p class="rv">Liberdade <strong style="color:#fff">do</strong> pecado não é liberdade <strong style="color:#fff">para</strong> pecar.</p>
+  </div>
+  <div class="card rv">
+    <div class="meter"><div class="lab"><span>Poder do pecado (domínio)</span><span class="broke">QUEBRADO</span></div><div class="track"><div class="fill f1"></div></div></div>
+    <div class="meter" style="margin:0"><div class="lab"><span>Presença do pecado</span><span style="color:var(--leaf)">até a glória</span></div><div class="track"><div class="fill f2"></div></div></div>
+  </div>
+</section>
+
+<section class="slide two" data-sec="1ª divisão · Rm 6:1-7" data-burst="3" data-notes="v. 3-4: o batismo é o instrumento que retrata a união, não o lugar da morte. A morte aconteceu no Calvário, em Cristo. Como Israel foi 'batizado em Moisés' (1Co 10:2) e passou a segui-lo, nós entramos em lealdade a Cristo. Frase do comentário: 'Nosso batismo foi uma espécie de funeral.' 'Vida nova' = uma nova qualidade de vida. (~1,5 min)">
+  <div class="fig">
+    <svg viewBox="0 0 520 330" role="img" aria-label="Luz saindo da cruz até as águas do batismo">
+      <defs><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd6c9"/><stop offset="1" stop-color="#0b3d3a"/></linearGradient></defs>
+      <rect x="0" y="292" width="520" height="38" fill="#0a2418"/>
+      <g style="filter:drop-shadow(0 0 16px #ffd25e)"><rect x="78" y="70" width="22" height="222" rx="3" fill="#ffe7a3"/><rect x="38" y="118" width="102" height="20" rx="3" fill="#ffe7a3"/></g>
+      <text x="89" y="40" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="22" fill="#ffd25e">Calvário</text>
+      <path class="beam" d="M112 130 Q260 40 400 215" stroke="#ffd25e" stroke-width="6" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #ffd25e)"/>
+      <rect x="310" y="220" width="190" height="72" rx="12" fill="url(#wt)"/>
+      <g class="splash"><circle cx="400" cy="218" r="16" fill="#fff" opacity=".9"/><circle cx="372" cy="206" r="7" fill="#fff"/><circle cx="430" cy="204" r="8" fill="#fff"/></g>
+      <text x="405" y="320" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="22" fill="#fff">Batismo</text>
+    </svg>
+  </div>
+  <div>
+    <span class="tag rv">v. 3-4 · O retrato</span>
+    <h2 class="rv">"Nosso batismo foi uma espécie de <span class="sun">funeral</span>."</h2>
+    <p class="big rv">A morte aconteceu no Calvário, em Cristo. O batismo é o retrato dessa união.</p>
+    <p class="rv">Como Israel foi "batizado em Moisés" e passou a segui-lo (1Co 10:2), nós entramos em lealdade a Cristo, para uma nova qualidade de vida.</p>
+  </div>
+</section>
+
+<section class="slide two" data-sec="1ª divisão · Rm 6:1-7" data-notes="Destaque do comentário (amarelo). O prefixo grego 'com' (participação) aparece cinco vezes em Rm 6:1-8. Leia cada um enquanto acende. Ponto: tudo o que aconteceu com Cristo aconteceu com você, porque você está nEle. A salvação não é só uma transação; é uma união. (~1 min)">
+  <div>
+    <span class="tag rv">Destaque do comentário</span>
+    <h2 class="rv">Cinco vezes a palavra <span class="sun">"com"</span></h2>
+    <p class="big rv">No grego, o prefixo "com" significa participação. Tudo o que aconteceu com Cristo aconteceu com você.</p>
+    <p class="rv">Pela fé, fomos unidos a Ele: Ele tomou o nosso lugar e morreu a morte que merecíamos.</p>
+  </div>
+  <div class="fig">
+    <svg class="orbit" viewBox="0 0 520 440" role="img" aria-label="Cinco expressões com a palavra com ao redor de Cristo">
+      <g stroke="#ffd25e" stroke-width="4" fill="none">
+        <line class="ln" style="--k:0" x1="260" y1="220" x2="260" y2="62"/>
+        <line class="ln" style="--k:1" x1="260" y1="220" x2="420" y2="160"/>
+        <line class="ln" style="--k:2" x1="260" y1="220" x2="380" y2="360"/>
+        <line class="ln" style="--k:3" x1="260" y1="220" x2="140" y2="360"/>
+        <line class="ln" style="--k:4" x1="260" y1="220" x2="100" y2="160"/>
+      </g>
+      <g class="core"><circle cx="260" cy="220" r="62" fill="#ffd25e" style="filter:drop-shadow(0 0 26px #ffd25e)"/><text x="260" y="229" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="26" fill="#1c1400">CRISTO</text></g>
+      <g font-family="Archivo,system-ui,sans-serif" font-weight="800" font-size="19" text-anchor="middle">
+        <g class="nd" style="--k:0"><rect x="170" y="24" width="180" height="62" rx="31" fill="#0f2d20" stroke="#86e39a" stroke-width="2"/><text x="260" y="52" fill="#fff">sepultados com</text><text x="260" y="74" fill="#ffd25e" font-size="15">v. 4</text></g>
+        <g class="nd" style="--k:1"><rect x="340" y="128" width="170" height="62" rx="31" fill="#0f2d20" stroke="#86e39a" stroke-width="2"/><text x="425" y="156" fill="#fff">unidos com</text><text x="425" y="178" fill="#ffd25e" font-size="15">v. 5</text></g>
+        <g class="nd" style="--k:2"><rect x="290" y="330" width="190" height="62" rx="31" fill="#0f2d20" stroke="#86e39a" stroke-width="2"/><text x="385" y="358" fill="#fff">crucificado com</text><text x="385" y="380" fill="#ffd25e" font-size="15">v. 6</text></g>
+        <g class="nd" style="--k:3"><rect x="50" y="330" width="180" height="62" rx="31" fill="#0f2d20" stroke="#86e39a" stroke-width="2"/><text x="140" y="358" fill="#fff">morremos com</text><text x="140" y="380" fill="#ffd25e" font-size="15">v. 8</text></g>
+        <g class="nd" style="--k:4"><rect x="10" y="128" width="180" height="62" rx="31" fill="#0f2d20" stroke="#ffd25e" stroke-width="3"/><text x="100" y="156" fill="#fff">viveremos com</text><text x="100" y="178" fill="#ffd25e" font-size="15">v. 8</text></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide two" data-sec="1ª divisão · Rm 6:1-7" data-burst="4" data-notes="v. 6-7: 'o velho homem' = quem éramos em Adão. Foi crucificado: um ato do passado, causado por Deus, com resultados que continuam. Fomos libertos do castigo do pecado e do seu domínio total. Volte a Onoda: o cadeado já foi aberto; não faz sentido continuar preso. (~1 min)">
+  <div class="fig">
+    <svg viewBox="0 0 360 330" role="img" aria-label="Cadeado sendo aberto por uma chave">
+      <path class="shk" d="M110 150 V100 a70 70 0 0 1 140 0 V150" fill="none" stroke="#c9d3ce" stroke-width="26" stroke-linecap="round"/>
+      <rect x="80" y="145" width="200" height="160" rx="26" fill="#ff7a4d" style="filter:drop-shadow(0 0 22px #ff7a4d)"/>
+      <circle cx="180" cy="210" r="18" fill="#3a1408"/><rect x="172" y="216" width="16" height="44" rx="6" fill="#3a1408"/>
+      <g class="key" style="filter:drop-shadow(0 0 10px #ffd25e)"><circle cx="40" cy="225" r="26" fill="none" stroke="#ffd25e" stroke-width="12"/><rect x="62" y="219" width="110" height="12" rx="5" fill="#ffd25e"/><rect x="140" y="230" width="10" height="20" fill="#ffd25e"/><rect x="156" y="230" width="10" height="14" fill="#ffd25e"/></g>
+    </svg>
+  </div>
+  <div>
+    <span class="tag rv">v. 6-7</span>
+    <h2 class="rv">O velho homem foi crucificado, "para que <span class="sun">não sejamos mais escravos</span> do pecado."</h2>
+    <p class="big rv">Um ato do passado, feito por Deus, com resultados que continuam até hoje.</p>
+    <p class="rv">O cadeado já foi aberto. Continuar preso é como lutar numa guerra que já acabou.</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="1ª divisão · Rm 6:1-7" data-notes="Princípios da 1ª divisão. Leia um por um, devagar. (~40 s)">
+  <span class="tag rv">Princípios</span>
+  <h2 class="rv">O que aprendemos em Romanos 6:1-7</h2>
+  <div class="grid3">
+    <div class="card rv"><h3>A graça liberta</h3><p>A graça que perdoa é a mesma que quebra o domínio do pecado.</p></div>
+    <div class="card rv"><h3>Salvação é união</h3><p>O que aconteceu com Cristo aconteceu comigo, porque estou nEle.</p></div>
+    <div class="card rv"><h3>O passado foi decidido</h3><p>A minha morte para o pecado já aconteceu no Calvário. Não preciso conquistá-la.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="1ª divisão · Rm 6:1-7" data-notes="Aplicações ao coração. Leia a primeira, pare 10 segundos em silêncio. Depois a segunda. Não explique demais. (~1 min)">
+  <span class="tag rv">Para o coração</span>
+  <h2 class="rv">Pare um instante</h2>
+  <div class="apply">
+    <div class="card rv"><span class="n">1</span><h3>Que ordem do velho comandante você ainda obedece, mesmo sabendo que a guerra já foi vencida na cruz?</h3></div>
+    <div class="card rv"><span class="n">2</span><h3>Seu batismo foi um funeral. O que você ainda volta para visitar no túmulo do velho eu?</h3></div>
+  </div>
+</section>
+
+<!-- 2ª DIVISÃO -->
+<section class="slide" data-sec="2ª divisão · Rm 6:8-11" data-notes="Leia Rm 6:8-11. Mostre os tópicos. Repare na escada: sabemos (v. 9), cremos (v. 8), considerem-se (v. 11). (~45 s)">
+  <span class="tag rv">2ª divisão · Romanos 6:8-11</span>
+  <h2 class="rv">Vivemos <span class="sun">com Cristo</span></h2>
+  <ul class="pts">
+    <li class="rv"><b>v. 8</b>Se morremos com Cristo, cremos que também com ele viveremos.</li>
+    <li class="rv"><b>v. 9</b>Cristo ressuscitado não morre mais: a morte não tem domínio sobre ele.</li>
+    <li class="rv"><b>v. 10</b>Ele morreu para o pecado uma vez por todas, e vive para Deus.</li>
+    <li class="rv"><b>v. 11</b>Considerem-se mortos para o pecado, mas vivos para Deus em Cristo Jesus.</li>
+  </ul>
+</section>
+
+<section class="slide" data-sec="2ª divisão · Rm 6:8-11" data-burst="5" data-notes="Curiosidade do grego: o 'se' dos v. 5 e 8 é uma condição de primeira classe, ou seja, um fato. Pode ser lido como 'já que'. Deixe a palavra trocar na tela. E o 'viveremos' não é só para o futuro no céu: é a certeza de participar da vida da ressurreição aqui e agora. No momento em que cremos, fomos feitos vivos para Deus e capacitados a viver para Ele. (~1,5 min)">
+  <span class="tag rv">v. 8 · Um detalhe do grego</span>
+  <p class="morph rv">"<span class="sw"><span class="o1">Se</span><span class="o2">Já que</span></span> morremos com Cristo, cremos que também com ele viveremos."</p>
+  <p class="big rv">Não é uma dúvida, é um fato. E "viveremos" não é só para o céu: é vida de ressurreição aqui e agora.</p>
+  <div class="grid2">
+    <div class="card rv"><h3>No momento em que você creu</h3><p>Foi feito vivo para Deus e capacitado a viver para Ele.</p></div>
+    <div class="card gold rv"><h3>Uma vez por todas</h3><p>Cristo não morre mais. A morte não tem domínio sobre Ele, nem sobre quem está nEle.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2ª divisão · Rm 6:8-11" data-notes="Doutrina da Salvação. A Bíblia costuma apresentar uma verdade em três tempos. Posição = como Deus me vê (não muda). Estado = como eu realmente sou (em processo). Realidade = o que serei. A distância entre o que sou e o que serei está diminuindo. Pergunte: 'Em qual dos três tempos você mais precisa descansar hoje?' (~1,5 min)">
+  <span class="tag rv">Doutrina: Salvação</span>
+  <h2 class="rv">Salvos em <span class="sun">três tempos</span></h2>
+  <div class="time">
+    <div class="card rv"><span class="num">1</span><span class="kw">Passado · Posição</span><h3>Da pena do pecado</h3><p>Fomos declarados justos e separados para Deus. É como Ele nos vê, e isso não muda.</p></div>
+    <div class="card rv"><span class="num">2</span><span class="kw">Presente · Estado</span><h3>Do poder do pecado</h3><p>Estamos sendo santificados. A distância entre o que somos e o que seremos está diminuindo.</p></div>
+    <div class="card rv"><span class="num">3</span><span class="kw">Futuro · Realidade</span><h3>Da presença do pecado</h3><p>Seremos totalmente transformados. A posição vira experiência.</p></div>
+  </div>
+</section>
+
+<section class="slide two" data-sec="2ª divisão · Rm 6:8-11" data-notes="Ilustração do comentário: antes de Cristo, a vida era uma selva fechada, sem exceção. Depois de Cristo, a floresta ainda existe, mas há clareiras: árvores arrancadas, áreas vivas para o Espírito. Deixe as árvores saírem uma a uma. 'Os dias mais sombrios acabaram, mas as sombras permanecem.' Pergunte: 'Que árvore Deus já arrancou da sua vida?' (~1,5 min)">
+  <div class="fig">
+    <svg class="forest" id="forest" viewBox="0 0 520 330" role="img" aria-label="Floresta densa em que algumas árvores são arrancadas e surgem clareiras de luz"></svg>
+  </div>
+  <div>
+    <span class="tag rv">A floresta com clareiras</span>
+    <h2 class="rv">Os dias mais sombrios acabaram. <span class="sun">Mas as sombras permanecem.</span></h2>
+    <p class="big rv">Antes de Cristo, a vida era uma selva fechada. Agora ainda há mato, mas há clareiras: árvores que Deus já arrancou.</p>
+    <p class="rv">O pecado perdeu o domínio total, mas não foi erradicado. Por isso a nossa caminhada ainda é inconsistente.</p>
+  </div>
+</section>
+
+<section class="slide two" data-sec="2ª divisão · Rm 6:8-11" data-notes="Destaque do comentário (amarelo). Leia devagar. A luta contra o pecado mostra que fomos transferidos da ruína total para um novo reino, onde o pecado só domina em parte. Isso fundamenta a certeza de que somos dEle. Frase-chave: a certeza não está em quão bem estamos indo, mas no que fazemos quando não estamos bem. Quem está morto não luta. (~1,5 min)">
+  <div>
+    <span class="tag rv">Destaque do comentário</span>
+    <h2 class="rv">Existe um <span class="sun">lado bom</span> na sua luta.</h2>
+    <p class="big rv">Lutar contra o pecado mostra que você foi transferido da ruína total para um novo reino, onde o pecado só domina em parte.</p>
+    <div class="card gold rv"><p style="font-size:19px;color:#fff;margin:0"><strong>A certeza da salvação</strong> não está em quão bem você está indo, mas no que você faz quando não está bem: correr para Deus em busca de perdão e direção.</p></div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 500 300" role="img" aria-label="Linha de batimento cardíaco com um coração pulsando">
+      <path d="M0 170 H140 L165 170 L185 90 L210 250 L235 60 L260 200 L280 170 H500" stroke="rgba(255,255,255,.15)" stroke-width="6" fill="none"/>
+      <path class="ecg" d="M0 170 H140 L165 170 L185 90 L210 250 L235 60 L260 200 L280 170 H500" stroke="#86e39a" stroke-width="6" fill="none" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px #86e39a)"/>
+      <path class="heart" d="M420 70 c-14-24-52-16-50 12 c2 22 50 48 50 48 s48-26 50-48 c2-28-36-36-50-12z" fill="#ff7a4d" style="filter:drop-shadow(0 0 14px #ff7a4d)"/>
+      <text x="250" y="290" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="24" fill="#fff">Luta é sinal de vida</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide two" data-sec="2ª divisão · Rm 6:8-11" data-burst="6" data-notes="v. 11: a dobradiça da passagem. 'Considerar' (contar, registrar na conta) está no presente: uma atitude de fé contínua, não um ato isolado. Paulo NÃO manda morrer para o pecado: isso já aconteceu. Ele manda considerar verdadeiro o que Deus já registrou. Deixe os carimbos caírem. Peça para todos lerem o v. 11 juntos. (~1,5 min)">
+  <div>
+    <span class="tag rv">v. 11 · A dobradiça do texto</span>
+    <h2 class="rv">"<span class="sun">Considerem-se</span> mortos para o pecado, mas vivos para Deus em Cristo Jesus."</h2>
+    <p class="big rv">Paulo não manda você morrer para o pecado. Isso já aconteceu. Ele manda você considerar verdadeiro o que Deus já registrou.</p>
+    <p class="rv">O verbo está no presente: uma atitude de fé para cada dia, não um ato de uma vez.</p>
+  </div>
+  <div class="ledger rv">
+    <div class="row"><div><small>Lançamento</small><b>Para o pecado</b></div><span class="stamp red" style="--d:1.4s">MORTO</span></div>
+    <div class="row"><div><small>Lançamento</small><b>Para Deus</b></div><span class="stamp grn" style="--d:2.2s">VIVO</span></div>
+    <div class="row"><div><small>Assinatura</small><b>Em Cristo Jesus</b></div><span class="ref" style="color:#8a5a00">Rm 6:11</span></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2ª divisão · Rm 6:8-11" data-notes="Doutrina aplicada. Clique em cada cartão. Primeiro o lado escuro (quando não creio), depois o lado da luz (quando creio). Pergunte: 'Qual dos dois lados descreve a sua última semana?' (~1 min)">
+  <span class="tag rv">Diagnóstico do coração</span>
+  <h2 class="rv">Quando não creio × <span class="sun">quando creio</span></h2>
+  <div class="grid2">
+    <div class="flip rv" tabindex="0" role="button" aria-pressed="false"><div class="in">
+      <div class="f"><h3>Quando não creio que morri para o pecado…</h3><p>A tentação me cega para o poder do Espírito que habita em mim. Eu me rendo, em vez de correr para Jesus.</p></div>
+      <div class="bk"><h3>Quando creio…</h3><p>Busco ativamente o caminho de escape que Deus prometeu (1Co 10:13) e desfruto da liberdade de viver para Ele agora.</p></div>
+    </div></div>
+    <div class="flip rv" tabindex="0" role="button" aria-pressed="false"><div class="in">
+      <div class="f"><h3>Quando caio e não creio…</h3><p>Fujo de Deus, achando que o meu pecado me separou dEle.</p></div>
+      <div class="bk"><h3>Quando creio…</h3><p>Corro logo ao Senhor por perdão, porque o pecado não pode me separar de Cristo (1Jo 1:9; Rm 8:1).</p></div>
+    </div></div>
+  </div>
+  <p class="hint rv">Clique ou toque nos cartões para virar.</p>
+</section>
+
+<section class="slide" data-sec="2ª divisão · Rm 6:8-11" data-notes="Princípios da 2ª divisão. (~40 s)">
+  <span class="tag rv">Princípios</span>
+  <h2 class="rv">O que aprendemos em Romanos 6:8-11</h2>
+  <div class="grid3">
+    <div class="card rv"><h3>A vida nova já começou</h3><p>A vida da ressurreição não é só para o céu: ela começa no dia em que cremos.</p></div>
+    <div class="card rv"><h3>Luta não é derrota</h3><p>A batalha contra o pecado é sinal de que estou vivo para Deus.</p></div>
+    <div class="card rv"><h3>Fé que considera</h3><p>Santidade cresce quando eu acredito, todos os dias, no que Deus já fez.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2ª divisão · Rm 6:8-11" data-notes="Aplicações ao coração. Ambiente mais lento. Leia a primeira e deixe 10 segundos de silêncio. A segunda é para quem está cansado: fale com ternura. (~1,5 min)">
+  <span class="tag rv">Para o coração</span>
+  <h2 class="rv">Olhe para dentro</h2>
+  <div class="apply">
+    <div class="card rv"><span class="n">1</span><h3>Que luta você tem visto como prova de que Deus desistiu de você, quando na verdade é prova de que você é dEle?</h3></div>
+    <div class="card rv"><span class="n">2</span><h3>Da última vez que você caiu, para onde correu: para longe de Deus ou para os braços dEle?</h3></div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section class="slide two" data-sec="Fechamento" data-notes="Volte a Onoda. Panfletos não o convenceram. Foi preciso o comandante ir pessoalmente. Deus fez mais: não mandou só panfletos. Mandou o Filho, que foi até a cruz e disse 'Está consumado' (Jo 19:30). A ordem já foi dada. A pergunta é: você acredita nela? (~1,5 min)">
+  <div>
+    <span class="tag rv">Fechamento</span>
+    <h2 class="rv">Deus não mandou só panfletos. <span class="sun">Ele veio pessoalmente.</span></h2>
+    <p class="big rv">Na cruz, Jesus disse: "Está consumado" (Jo 19:30). A guerra foi decidida. A ordem já foi dada.</p>
+    <p class="rv">A pergunta não é se você está livre. É se você vai acreditar.</p>
+  </div>
+  <div class="order">
+    <small>Ordem oficial · Romanos 6</small>
+    <b>Você está dispensado do velho comandante.</b>
+    <p>O pecado não tem mais domínio sobre você. Considere-se vivo para Deus em Cristo Jesus.</p>
+    <p style="font-weight:800">Assinado: Jesus Cristo, com o próprio sangue.</p>
+    <span class="stamp">LIVRE</span>
+  </div>
+</section>
+
+<section class="slide" data-sec="Fechamento" data-burst="7" data-notes="Peça para todos lerem juntos, em voz alta, a frase da tela. Depois ore: gratidão pela cruz, confissão das 'ordens antigas' que ainda obedecemos, e pedido de fé para nos considerarmos vivos para Deus nesta semana.">
+  <div class="halo"></div>
+  <span class="tag rv">Verdade central</span>
+  <p class="truth rv">Em Cristo, eu <span class="sun">já morri</span> para o pecado e <span class="sun">já estou vivo</span> para Deus.</p>
+  <p class="big rv">"Considerem-se mortos para o pecado, mas vivos para Deus em Cristo Jesus." <span class="ref">Rm 6:11</span></p>
+</section>
+
+</main>
+<nav class="bar" aria-label="Navegação">
+  <span class="n" id="num">1 / 24</span>
+  <span class="sec" id="sec"></span>
+  <span class="k">← → navegar · N notas · F tela cheia</span>
+  <button id="prev" type="button" aria-label="Slide anterior">←</button>
+  <button id="nxt" type="button" aria-label="Próximo slide">→</button>
+  <button id="nbtn" type="button">Notas</button>
+</nav>
+<aside class="notes" id="notes" aria-live="polite"><h3>Notas do palestrante</h3><p id="ntext"></p><p class="hint">Versículos com base na NVI 2011, citados de memória: conferir na Bíblia impressa.</p></aside>
+<script>
+{
+const slides=[...document.querySelectorAll('.slide')],num=document.getElementById('num'),sec=document.getElementById('sec'),prog=document.getElementById('prog'),notes=document.getElementById('notes'),ntext=document.getElementById('ntext');
+slides.forEach(s=>{let i=0;s.querySelectorAll('.rv').forEach(e=>e.style.setProperty('--i',i++))});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* floresta */
+const fs=document.getElementById('forest');
+const trees=[[55,250,.8],[105,255,.85],[155,248,.8],[205,256,.9],[255,250,.8],[305,255,.85],[355,248,.8],[405,256,.9],[455,250,.8],[30,300,.9],[80,305,1.1],[130,298,.95],[180,306,1.2],[230,300,1],[280,304,1.15],[330,298,.9],[380,306,1.1],[430,300,1],[480,304,.95]];
+const go={2:0,12:1,6:2,15:3,17:4};
+fs.innerHTML='<rect x="0" y="300" width="520" height="30" fill="#0a2418"/>'+trees.map((t,k)=>{const[x,y,s]=t,h=110*s,w=46*s,g=go[k];const glow=g!==undefined?`<circle class="gl" style="--k:${g}" cx="${x}" cy="${y-30}" r="${44*s}" fill="url(#lg)"/>`:'';return glow+`<g class="tr${g!==undefined?' go':''}" style="--k:${g??0}"><rect x="${x-4*s}" y="${y-18*s}" width="${8*s}" height="${20*s}" fill="#3b2a18"/><path d="M${x} ${y-h} L${x+w} ${y-14*s} L${x-w} ${y-14*s}Z" fill="${k%3?'#1f6b3f':'#185a34'}"/><path d="M${x} ${y-h*1.18} L${x+w*.75} ${y-h*.45} L${x-w*.75} ${y-h*.45}Z" fill="${k%2?'#2a8a50':'#237a46'}"/></g>`}).join('');
+fs.insertAdjacentHTML('afterbegin','<defs><radialGradient id="lg"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd25e" stop-opacity=".7"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient></defs>');
+/* vaga-lumes e faíscas */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W=0,H=0,flies=[],sparks=[];
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+size();addEventListener('resize',size);
+for(let k=0;k<55;k++)flies.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:Math.random()*.6+.2,p:Math.random()*6.28,r:Math.random()*2+1.2,c:Math.random()<.7?'214,255,140':'255,210,94'});
+const burst=()=>{if(reduce)return;const x=W*(.3+Math.random()*.4),y=H*(.3+Math.random()*.25);for(let k=0;k<110;k++){const a=Math.random()*6.28,s=Math.random()*8+2;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:Math.random()<.5?'255,210,94':(Math.random()<.5?'255,122,77':'214,255,140')})}};
+const tick=()=>{cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+  for(const f of flies){f.a+=(Math.random()-.5)*.3;f.x+=Math.cos(f.a)*f.s;f.y+=Math.sin(f.a)*f.s-.08;f.p+=.05;if(f.x<-20)f.x=W+20;if(f.x>W+20)f.x=-20;if(f.y<-20)f.y=H+20;if(f.y>H+20)f.y=-20;const al=Math.max(0,Math.sin(f.p))*.9;const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*7);g.addColorStop(0,'rgba('+f.c+','+al+')');g.addColorStop(1,'rgba('+f.c+',0)');cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*7,0,6.28);cx.fill()}
+  for(let k=sparks.length-1;k>=0;k--){const s=sparks[k];s.x+=s.vx;s.y+=s.vy;s.vy+=.09;s.vx*=.98;s.l-=.011;if(s.l<=0){sparks.splice(k,1);continue}cx.fillStyle='rgba('+s.c+','+s.l+')';cx.beginPath();cx.arc(s.x,s.y,2.6*s.l+.6,0,6.28);cx.fill()}
+  cx.globalCompositeOperation='source-over';if(!reduce)requestAnimationFrame(tick)};
+tick();
+const spot=document.getElementById('spot');
+addEventListener('pointermove',e=>{spot.style.setProperty('--mx',e.clientX+'px');spot.style.setProperty('--my',e.clientY+'px')});
+/* contador de anos (slide Onoda) */
+let yt=null;
+const years=()=>{clearInterval(yt);const y2=document.getElementById('y2');let v=1945;y2.textContent=v;if(reduce){y2.textContent=1974;return}setTimeout(()=>{yt=setInterval(()=>{v++;y2.textContent=v;if(v>=1974){clearInterval(yt);burst()}},85)},600)};
+/* quiz */
+const quiz=document.getElementById('quiz'),rev=document.getElementById('rev'),cnt=document.getElementById('cnt');let ct=null;
+const resetQuiz=()=>{clearInterval(ct);rev.classList.remove('show');cnt.textContent='0';quiz.querySelectorAll('button').forEach(b=>b.classList.remove('ok','no'))};
+quiz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v!=='29'){b.classList.add('no');return}
+  quiz.querySelectorAll('button').forEach(x=>x.classList.toggle('ok',x===b));quiz.querySelectorAll('button:not(.ok)').forEach(x=>x.classList.add('no'));
+  rev.classList.add('show');clearInterval(ct);let v=0;if(reduce){cnt.textContent=29;return}ct=setInterval(()=>{v++;cnt.textContent=v;if(v>=29){clearInterval(ct);burst()}},70)});
+/* navegação */
+let cur=-1,bt=null;
+const show=i=>{i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  slides.forEach((s,k)=>{s.classList.toggle('act',k===i);s.classList.toggle('past',k<i);if(k!==i)s.querySelectorAll('.flip.open').forEach(f=>f.classList.remove('open'))});
+  cur=i;const s=slides[i];num.textContent=(i+1)+' / '+slides.length;sec.textContent=s.dataset.sec||'';prog.style.width=((i+1)/slides.length*100)+'%';ntext.textContent=s.dataset.notes||'';s.scrollTop=0;
+  clearTimeout(bt);if(s.dataset.burst)bt=setTimeout(burst,1500);
+  if(s.contains(document.getElementById('y2')))years();
+  if(!s.contains(quiz))resetQuiz();
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}};
+const m=location.hash.match(/^#s(\d+)$/);show(m?parseInt(m[1],10)-1:0);
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('nxt').onclick=()=>show(cur+1);
+const tn=()=>notes.classList.toggle('show');
+document.getElementById('nbtn').onclick=tn;
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button,[role=button]')&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}
+  else if(e.key==='n'||e.key==='N')tn();
+  else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}}
+});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));tx=null});
+document.querySelectorAll('.flip').forEach(f=>{const t=()=>{f.classList.toggle('open');f.setAttribute('aria-pressed',f.classList.contains('open'));if(f.classList.contains('open'))burst()};f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+}
+</script>
+</body>
+</html>
